@@ -11,7 +11,7 @@
 
 From a single structured entry, Easy Prescribe generates two synchronized artifacts:
 1. **Clinician & Medico-Legal Case Record** — Unambiguous, timestamped (IST/ISO), legally defensive case record capturing risk modifiers, pre-procedure safety checks, mandatory disclosure logs, digital signatures, and a SHA-256 record digest.
-2. **Bilingual Patient & Attendant Handout / Informed Consent Sheet** — Side-by-side paired English + regional Indian language (**Hindi**, **Kannada**, **Tamil**, **Marathi**) layout featuring large readable typography, high-contrast red-flag casualty return boxes, and visual Morning / Afternoon / Night + meal-timing dosing schedules.
+2. **Bilingual Patient & Attendant Handout / Informed Consent Sheet** — Side-by-side paired English + regional Indian language (**Hindi**, **Kannada**, **Tamil**, **Marathi**, etc) layout featuring large readable typography, high-contrast red-flag casualty return boxes, and visual Morning / Afternoon / Night + meal-timing dosing schedules.
 
 ---
 
