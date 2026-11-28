@@ -1,0 +1,6 @@
+{
+  "name": "Easy Prescribe",
+  "description": "Clinical & Medico-Legal Dual-Document Generator for Indian OPD discharge summaries, procedure informed consents, and DAMA/LAMA records with bilingual regional handouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Arial, Helvetica, "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", sans-serif;
+  --font-body: Arial, Helvetica, "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: Arial, Helvetica, "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea,
+  label {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pdf-exporting .no-print {
+  display: none !important;
+}
+
+.pdf-exporting .rx-pad-card {
+  border: 0 none transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 8px 12px !important;
+  gap: 8px !important;
+}
+
+.pdf-exporting .rx-pad-card > :not(:last-child) {
+  margin-bottom: 8px !important;
+}
+
+.pdf-exporting .rx-zone-box {
+  border: 0 none transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 6px 0 !important;
+  margin-top: 0 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+.pdf-exporting .rx-inner-box,
+.pdf-exporting .rx-sketch-box {
+  border-color: transparent !important;
+  border-width: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .rx-pad-card {
+    border: 0 none transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  .rx-pad-card > :not(:last-child) {
+    margin-bottom: 6px !important;
+  }
+
+  .rx-zone-box {
+    border: 0 none transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 4px 0 !important;
+    margin-top: 0 !important;
+    break-inside: avoid;
+    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-ring-offset-shadow: 0 0 #0000 !important;
+  }
+
+  .rx-inner-box,
+  .rx-sketch-box {
+    border-color: transparent !important;
+    border-width: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .print-only-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .page-break-before {
+    break-before: page;
+  }
+}
