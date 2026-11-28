@@ -9,7 +9,7 @@ interface VisualRxCanvasProps {
   interactive?: boolean;
 }
 
-function AnatomicalBackdrop({ type }: { type: AnatomicalDiagramType }) {
+export function AnatomicalBackdrop({ type }: { type: AnatomicalDiagramType }) {
   if (type === 'neck_thyroid') {
     return (
       <svg

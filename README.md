@@ -22,7 +22,7 @@ From a single structured entry, Easy Prescribe generates two synchronized artifa
 - **3 Encounter Modes & 25 Clinical Templates**: Routine OPD Discharge (15 templates), Minor/Major Procedure Informed Consent, and High-Risk Refusal / DAMA / LAMA (10 checklists) with mandatory medico-legal verification checks.
 - **Digital Signatures & Physical Audit Capture**: Canvas stylus/touch signature pads (Clinician, Patient/Attendant, Witness) plus photo upload of wet-ink signed physical sheets.
 - **Local Encrypted Record Archive**: Zero-backend browser storage encrypted via Web Crypto **AES-256-GCM** with **PBKDF2-SHA256** key derivation and immutable **SHA-256** record digests.
-- **Single-Click PDF Export & Print**: Exports A4 Visual Prescription PDFs preserving Indic Unicode scripts (`Noto Sans Devanagari`, `Noto Sans Kannada`, `Noto Sans Tamil`).
+- **Single-Click Screen-Independent A4 PDF Export & Print**: Exports a crisp single-page A4 Visual Prescription PDF using a dedicated fixed-width (`794px`) `VisualRxA4Sheet` layout—ensuring identical multi-column A4 formatting across phones, iPads, and desktops with zero edit/delete controls or bounding boxes.
 
 ---
 
@@ -35,7 +35,7 @@ flowchart LR
     D[HeaderNav<br/>Language Dropdown + Export PDF] --> C
     C --> E[validateEncounterForExport<br/>Medico-Legal Verification]
     C --> F[buildDualDocuments<br/>Clinician + Bilingual Output]
-    C --> G[pdfExport / Print Sheet]
+    C --> G[VisualRxA4Sheet -> pdfExport]
     B --> H[SignaturePad<br/>Canvas + Wet-Ink Photo]
     H --> C
     F --> I[useEncryptedArchive<br/>PBKDF2 + AES-256-GCM + SHA-256]

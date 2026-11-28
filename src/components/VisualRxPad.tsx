@@ -113,8 +113,8 @@ export function VisualRxPad({
             onEdit={() => onSelectZone('demographics')}
             onDelete={() => onHideZone('demographics')}
           />
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 text-sm pr-24">
-            <div className="sm:col-span-7">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 print:grid-cols-12 text-sm pr-24 print:pr-0">
+            <div className="sm:col-span-7 print:col-span-8">
               <span className="text-xs font-semibold text-slate-500">Patient: </span>
               <span className="font-bold text-slate-900">
                 {draft.patient.fullName || 'Enter Patient Name'}
@@ -128,7 +128,7 @@ export function VisualRxPad({
                 </span>
               )}
             </div>
-            <div className="sm:col-span-5 sm:text-right font-mono text-xs text-slate-700 tabular-nums">
+            <div className="sm:col-span-5 print:col-span-4 sm:text-right print:text-right font-mono text-xs text-slate-700 tabular-nums">
               Date: {rxData.visitDate}
             </div>
           </div>
@@ -151,8 +151,8 @@ export function VisualRxPad({
             onDelete={() => onHideZone('exam_reasoning')}
           />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 pt-1">
-            <div className="md:col-span-6 space-y-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 print:grid-cols-12 pt-1">
+            <div className="md:col-span-6 print:col-span-6 space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pr-24 md:pr-0">
                 Physical Exam Findings
               </h3>
@@ -173,7 +173,7 @@ export function VisualRxPad({
               )}
             </div>
 
-            <div className="rx-inner-box md:col-span-6 flex flex-col justify-center rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
+            <div className="rx-inner-box md:col-span-6 print:col-span-6 flex flex-col justify-center rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 space-y-3">
               <div className="text-center space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
                   <ArrowRight className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
@@ -224,22 +224,22 @@ export function VisualRxPad({
             </h3>
 
             <div className="rx-inner-box rounded-md border border-slate-200 overflow-hidden">
-              <div className="hidden sm:grid sm:grid-cols-12 gap-2 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 border-b border-slate-200">
-                <div className="sm:col-span-3">Option</div>
-                <div className="sm:col-span-3">Benefit</div>
-                <div className="sm:col-span-2">Risk</div>
-                <div className="sm:col-span-2">Cost</div>
-                <div className="sm:col-span-2">Availability</div>
+              <div className="hidden sm:grid sm:grid-cols-12 print:grid print:grid-cols-12 gap-2 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 border-b border-slate-200">
+                <div className="sm:col-span-3 print:col-span-3">Option</div>
+                <div className="sm:col-span-3 print:col-span-3">Benefit</div>
+                <div className="sm:col-span-2 print:col-span-2">Risk</div>
+                <div className="sm:col-span-2 print:col-span-2">Cost</div>
+                <div className="sm:col-span-2 print:col-span-2">Availability</div>
               </div>
               <div className="divide-y divide-slate-200">
                 {rxData.diagnosticOptions.map((opt) => (
                   <div
                     key={opt.id}
-                    className={`grid grid-cols-1 gap-1.5 px-3 py-2.5 text-xs sm:grid-cols-12 sm:items-start sm:gap-2 sm:py-2 ${
-                      opt.isRecommended ? 'bg-teal-50/40' : 'bg-white'
+                    className={`grid grid-cols-1 gap-1.5 px-3 py-2.5 text-xs sm:grid-cols-12 sm:items-start sm:gap-2 sm:py-2 print:grid-cols-12 print:items-start print:gap-2 print:py-1.5 ${
+                      opt.isRecommended ? 'bg-teal-50/40 print:bg-transparent' : 'bg-white'
                     }`}
                   >
-                    <div className="sm:col-span-3 font-semibold text-slate-900">
+                    <div className="sm:col-span-3 print:col-span-3 font-semibold text-slate-900">
                       <span className="inline-flex items-center gap-1.5">
                         {opt.isRecommended && (
                           <CheckCircle2
@@ -250,20 +250,20 @@ export function VisualRxPad({
                         <span>{opt.optionName}</span>
                       </span>
                     </div>
-                    <div className="sm:col-span-3 text-slate-700">
-                      <span className="font-semibold text-slate-500 sm:hidden">Benefit: </span>
+                    <div className="sm:col-span-3 print:col-span-3 text-slate-700">
+                      <span className="font-semibold text-slate-500 sm:hidden print:hidden">Benefit: </span>
                       {opt.benefit}
                     </div>
-                    <div className="sm:col-span-2 text-slate-700">
-                      <span className="font-semibold text-slate-500 sm:hidden">Risk: </span>
+                    <div className="sm:col-span-2 print:col-span-2 text-slate-700">
+                      <span className="font-semibold text-slate-500 sm:hidden print:hidden">Risk: </span>
                       {opt.risk}
                     </div>
-                    <div className="sm:col-span-2 text-slate-700 tabular-nums">
-                      <span className="font-semibold text-slate-500 sm:hidden">Cost: </span>
+                    <div className="sm:col-span-2 print:col-span-2 text-slate-700 tabular-nums">
+                      <span className="font-semibold text-slate-500 sm:hidden print:hidden">Cost: </span>
                       {opt.cost}
                     </div>
-                    <div className="sm:col-span-2 text-slate-700">
-                      <span className="font-semibold text-slate-500 sm:hidden">Avail.: </span>
+                    <div className="sm:col-span-2 print:col-span-2 text-slate-700">
+                      <span className="font-semibold text-slate-500 sm:hidden print:hidden">Avail.: </span>
                       {opt.availability}
                     </div>
                   </div>
@@ -292,9 +292,9 @@ export function VisualRxPad({
             onDelete={() => onHideZone('rx_education')}
           />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 pt-1">
-            <div className="md:col-span-5 space-y-1.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pr-24 md:pr-0">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 print:grid-cols-12 pt-1">
+            <div className="md:col-span-5 print:col-span-5 space-y-1.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pr-24 md:pr-0 print:pr-0">
                 {rxData.educationTitle}
               </h3>
               <div className="space-y-1.5">
@@ -311,7 +311,7 @@ export function VisualRxPad({
               </div>
             </div>
 
-            <div className="md:col-span-7 space-y-1.5 md:pr-24 lg:pr-20">
+            <div className="md:col-span-7 print:col-span-7 space-y-1.5 md:pr-24 lg:pr-20 print:pr-0">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
                 Rx · Prescribed Medicines &amp; Advice
               </h3>

@@ -50,6 +50,30 @@ async function waitForNextPaint(): Promise<void> {
   });
 }
 
+async function waitForImagesReady(element: HTMLElement): Promise<void> {
+  const images = Array.from(element.querySelectorAll('img'));
+  if (images.length === 0) return;
+
+  await Promise.all(
+    images.map(
+      (img) =>
+        new Promise<void>((resolve) => {
+          if (img.complete) {
+            resolve();
+            return;
+          }
+          const timer = setTimeout(resolve, 400);
+          const done = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+        })
+    )
+  );
+}
+
 async function captureCleanElementPng(element: HTMLElement): Promise<{
   dataUrl: string;
   width: number;
@@ -58,6 +82,7 @@ async function captureCleanElementPng(element: HTMLElement): Promise<{
   element.classList.add('pdf-exporting');
   try {
     await waitForNextPaint();
+    await waitForImagesReady(element);
     const rect = element.getBoundingClientRect();
     const captureWidth = Math.max(Math.round(rect.width), element.scrollWidth, 794);
     const captureHeight = Math.max(Math.round(rect.height), element.scrollHeight, 400);
@@ -67,6 +92,8 @@ async function captureCleanElementPng(element: HTMLElement): Promise<{
       pixelRatio: 2,
       cacheBust: true,
       skipFonts: true,
+      width: captureWidth,
+      height: captureHeight,
       filter: (node) => {
         if (node instanceof HTMLElement && node.classList.contains('no-print')) {
           return false;

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArchiveVaultView } from './components/ArchiveVaultView';
 import { HeaderNav, WorkspaceTab } from './components/HeaderNav';
+import { VisualRxA4Sheet } from './components/VisualRxA4Sheet';
 import { VisualRxPage } from './components/VisualRxPage';
 import { useEncounterDraft } from './hooks/useEncounterDraft';
 import { useEncryptedArchive } from './hooks/useEncryptedArchive';
@@ -10,12 +11,14 @@ import { exportDualDocumentsToPdf } from './utils/pdfExport';
 export default function App() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('visual_rx');
   const [isExporting, setIsExporting] = useState(false);
+  const [showA4ExportSheet, setShowA4ExportSheet] = useState(false);
   const [exportStatusMessage, setExportStatusMessage] = useState<{
     type: 'error' | 'success';
     text: string;
   } | null>(null);
 
   const visualRxPadRef = useRef<HTMLDivElement | null>(null);
+  const a4ExportRef = useRef<HTMLDivElement | null>(null);
 
   const {
     draft,
@@ -85,14 +88,23 @@ export default function App() {
     }
 
     setIsExporting(true);
+    setShowA4ExportSheet(true);
     try {
+      await new Promise<void>((resolve) => {
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        } else {
+          setTimeout(resolve, 0);
+        }
+      });
+
       const safeName = (draft.patient.fullName || 'patient')
         .trim()
         .replace(/[^a-zA-Z0-9_-]+/g, '_');
       const fileName = `EasyPrescribe_VisualRx_${safeName}_${rxData.visitDate}.pdf`;
 
       await exportDualDocumentsToPdf({
-        clinicianElement: visualRxPadRef.current,
+        clinicianElement: a4ExportRef.current ?? visualRxPadRef.current,
         patientElement: null,
         fileName,
         fitSinglePage: true,
@@ -111,6 +123,7 @@ export default function App() {
             : 'PDF export failed. Use Print as a fallback.',
       });
     } finally {
+      setShowA4ExportSheet(false);
       setIsExporting(false);
     }
   };
@@ -217,6 +230,17 @@ export default function App() {
           />
         )}
       </main>
+
+      {showA4ExportSheet && (
+        <div className="no-print fixed left-[-99999px] top-0 pointer-events-none bg-white">
+          <VisualRxA4Sheet
+            ref={a4ExportRef}
+            draft={draft}
+            rxData={rxData}
+            hiddenZones={hiddenZones}
+          />
+        </div>
+      )}
 
       <footer className="no-print border-t border-slate-200 bg-white px-4 py-4 sm:px-6">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
